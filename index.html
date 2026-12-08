@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Habiba Djigo · Portfolio</title>
+<meta name="description" content="Portfolio de Habiba Djigo, data scientist et data analyst : projets de recherche en IA et études de cas CANAL+.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<style>
+:root{
+  --bg:#F4F6F8; --surface:#FFFFFF; --ink:#14263B; --ink-2:#44556A; --muted:#5E6E7E;
+  --rule:#D3DBE3; --accent:#0E6E7E; --accent-soft:#DDEEF1;
+  --display:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0E1823; --surface:#152232; --ink:#E7EDF3; --ink-2:#B5C2CE; --muted:#93A2B1;
+    --rule:#2B3B4C; --accent:#62C3D1; --accent-soft:#17323A; color-scheme:dark;
+  }
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+p,h1,h2,h3,ul,dl,dd,figure{margin:0}
+ul{padding:0;list-style:none}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+.wrap{max-width:67.5rem;margin-inline:auto;padding-inline:clamp(16px,4vw,40px);padding-block:clamp(28px,5vw,64px);display:flex;flex-direction:column;gap:clamp(56px,8vw,96px)}
+
+/* ---------- En-tête ---------- */
+.masthead{display:flex;flex-direction:column;gap:clamp(20px,3vw,32px)}
+.topline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.topline nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+.topline a{color:var(--ink-2)}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(2.6rem,7vw,4.4rem);line-height:1.02;letter-spacing:-.015em}
+.lede{font-family:var(--display);font-size:clamp(1.25rem,2.3vw,1.6rem);line-height:1.38;max-width:44ch;color:var(--ink);text-wrap:pretty}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:9px 16px;border-radius:4px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:500;font-size:.95rem;line-height:1.3}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px;border-top:1px solid var(--rule);padding-top:22px}
+.facts dt{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.facts dd{font-size:.95rem;line-height:1.45;color:var(--ink-2)}
+.facts dd strong{color:var(--ink);font-weight:600}
+@media (max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.facts{grid-template-columns:1fr}}
+
+/* ---------- Sections ---------- */
+.section{display:flex;flex-direction:column;gap:28px}
+.section-head{display:flex;flex-direction:column;gap:8px}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(1.7rem,3.4vw,2.2rem);line-height:1.15;text-wrap:balance}
+.section-head p{color:var(--ink-2);max-width:64ch}
+
+.kicker{font-family:var(--mono);font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+h3{font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,2.4vw,1.6rem);line-height:1.2;text-wrap:balance}
+.prose{display:flex;flex-direction:column;gap:14px;min-width:0}
+.prose p{max-width:64ch;color:var(--ink-2)}
+.prose p strong{color:var(--ink);font-weight:600}
+.points{display:flex;flex-direction:column;gap:8px;max-width:64ch}
+.points li{position:relative;padding-left:18px;color:var(--ink-2)}
+.points li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--muted)}
+.points strong{color:var(--ink);font-weight:600}
+.lead{font-size:.92rem;color:var(--ink);font-weight:500;line-height:1.5;max-width:64ch;border-left:2px solid var(--accent);padding-left:12px}
+.tools{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.95rem}
+.badge{align-self:flex-start;border:1px solid var(--accent);color:var(--accent);padding:1px 8px;border-radius:3px;font-family:var(--mono);font-size:.74rem;line-height:1.6}
+
+/* Panneau mis en avant */
+.feature{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:clamp(20px,3.5vw,40px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,52px);align-items:start}
+.feature.solo{grid-template-columns:minmax(0,1fr)}
+.feature-head{display:flex;flex-direction:column;gap:10px}
+@media (max-width:860px){.feature{grid-template-columns:minmax(0,1fr)}}
+
+/* Index des projets */
+.index{display:flex;flex-direction:column}
+.entry{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:10px 40px;padding-block:28px;border-top:1px solid var(--rule)}
+.entry:last-child{border-bottom:1px solid var(--rule)}
+.entry .meta{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:.8rem;color:var(--muted);line-height:1.5}
+@media (max-width:720px){.entry{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Graphique : AUC par cohorte ---------- */
+.plot{display:flex;flex-direction:column;gap:14px;min-width:0}
+.plot figcaption{display:flex;flex-direction:column;gap:4px}
+.plot .plot-title{font-weight:600;font-size:.98rem;color:var(--ink);line-height:1.35}
+.plot .plot-sub{font-size:.86rem;color:var(--muted);line-height:1.45}
+.rows{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:minmax(0,8.4rem) minmax(0,1fr) 3rem;gap:12px;align-items:center;min-height:42px}
+.row:hover .track{background:var(--accent-soft)}
+.cohort{font-size:.9rem;line-height:1.25;color:var(--ink);font-weight:500}
+.cohort small{display:block;font-family:var(--mono);font-size:.72rem;font-weight:400;color:var(--muted)}
+.track{position:relative;align-self:stretch;border-radius:2px}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--rule)}
+.track::after{content:"";position:absolute;left:33.333%;top:0;bottom:0;border-left:1px dashed var(--muted)}
+.stem{position:absolute;top:50%;height:2px;margin-top:-1px;background:var(--accent)}
+.dot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--surface);z-index:1}
+.dot.below{background:var(--surface);border:2px solid var(--accent)}
+.val{font-family:var(--mono);font-size:.86rem;font-variant-numeric:tabular-nums;text-align:right;color:var(--ink)}
+.axis{display:grid;grid-template-columns:minmax(0,8.4rem) minmax(0,1fr) 3rem;gap:12px}
+.ticks{position:relative;height:20px;font-family:var(--mono);font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.ticks span:first-child{transform:none}
+.ticks span:last-child{transform:translateX(-100%)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.8rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.legend i.below{background:var(--surface);border:2px solid var(--accent)}
+.legend i.dash{width:14px;height:0;border-radius:0;background:none;border-top:1px dashed var(--muted)}
+.plot-note{font-size:.88rem;color:var(--ink-2);line-height:1.5;border-top:1px solid var(--rule);padding-top:12px}
+
+/* ---------- Contact ---------- */
+.contact{border-top:1px solid var(--rule);padding-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;align-items:start}
+.contact h2{font-size:clamp(1.4rem,2.6vw,1.8rem)}
+.contact-list{display:flex;flex-direction:column;gap:10px;font-size:1rem}
+.contact-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.contact-list .k{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:5.5rem}
+.mail{font-family:var(--mono);font-size:.92rem;user-select:all;overflow-wrap:anywhere}
+.copy{font:inherit;font-family:var(--mono);font-size:.76rem;color:var(--accent);background:none;border:1px solid var(--rule);border-radius:3px;padding:1px 8px;cursor:pointer}
+.copy:hover{border-color:var(--accent)}
+@media (max-width:720px){.contact{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="topline">
+      <span>Portfolio · Paris · 2026</span>
+      <nav aria-label="Sections">
+        <a href="#recherche">Recherche et IA</a>
+        <a href="#canal">Études de cas</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <h1>Habiba Djigo</h1>
+    <p class="lede">Data scientist formée à l'IA, avec un an de terrain chez CANAL+. Je connais les données et les enjeux business d'un service d'abonnement, et je construis des modèles dont les résultats se vérifient, y compris quand ils sont négatifs.</p>
+    <div class="actions">
+      <a class="btn" href="mailto:habibahdjigo@gmail.com">Me contacter</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/habiba-djigo-272427229" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/habibadjigo" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <dl class="facts">
+      <div>
+        <dt>Formation</dt>
+        <dd><strong>Bac+5 IA &amp; Data Science</strong>, Aivancity, 2026</dd>
+      </div>
+      <div>
+        <dt>Expérience</dt>
+        <dd><strong>Un an chez CANAL+ International</strong>, data analyst, Afrique francophone</dd>
+      </div>
+      <div>
+        <dt>Recherche</dt>
+        <dd><strong>Poster à WiML @ NeurIPS 2026</strong>, un preprint, un chapitre d'ouvrage</dd>
+      </div>
+      <div>
+        <dt>Outils</dt>
+        <dd>Python, SQL, Snowflake, Dataiku, Power BI, scikit-learn</dd>
+      </div>
+    </dl>
+  </header>
+
+  <!-- ===================== RECHERCHE ET IA ===================== -->
+  <section class="section" id="recherche">
+    <div class="section-head">
+      <h2>Recherche et IA</h2>
+      <p>Six projets menés pendant le master. Le premier est mon projet de fin d'études, réalisé seule. Les autres sont des projets de groupe, dont trois ont mené à une publication ou à un poster.</p>
+    </div>
+
+    <article class="feature">
+      <div class="prose">
+        <div class="feature-head">
+          <p class="kicker">Projet de fin d'études · travail individuel · 2026</p>
+          <h3>Prédire la réponse à l'immunothérapie&nbsp;: guider le modèle par la biologie</h3>
+          <p class="lead">Classification binaire sur données d'expression génique · validation externe sur 508 patients · AUC 0,64 contre 0,48 pour la sélection statistique</p>
+          <span class="badge">Soutenu, 16,5/20</span>
+        </div>
+        <p>Moins d'un patient sur quatre répond à l'immunothérapie dans la cohorte étudiée. J'ai comparé deux façons de choisir les 51&nbsp;gènes donnés au modèle&nbsp;: un panel construit à partir de la littérature en immunologie, et une sélection purement statistique.</p>
+        <p>Les deux sont entraînés sur une cohorte de cancer de la vessie (298&nbsp;patients), puis testés sans réentraînement sur six cohortes externes&nbsp;: 508&nbsp;patients, quatre cancers.</p>
+        <ul class="points">
+          <li><strong>Transfert.</strong> Sur les cohortes externes, le panel biologique atteint une AUC de 0,643 contre 0,481 pour la sélection statistique (écart +0,161, IC&nbsp;95&nbsp;% [+0,056&nbsp;; +0,266], p&nbsp;=&nbsp;0,0027).</li>
+          <li><strong>Contrôle négatif.</strong> Sur 100&nbsp;panels aléatoires de 51&nbsp;gènes, aucun n'atteint le panel biologique.</li>
+          <li><strong>Selon le modèle.</strong> L'avantage apparaît avec les modèles linéaires régularisés et avec TabPFN. Il disparaît avec les forêts aléatoires et le boosting.</li>
+          <li><strong>Limites.</strong> Sur la cohorte d'entraînement, l'écart n'est pas significatif et le score ne dépasse pas les marqueurs cliniques usuels (TMB et PD-L1). Le score n'est pas calibré&nbsp;: c'est un prototype de recherche.</li>
+        </ul>
+        <p class="tools">Python · scikit-learn · XGBoost · TabPFN · SHAP · LIME</p>
+        <p>Mémoire de 51&nbsp;pages, simulateur patient et code disponibles sur demande.</p>
+      </div>
+
+      <figure class="plot" aria-label="AUC du panel biologique sur les six cohortes externes">
+        <figcaption>
+          <span class="plot-title">AUC du panel biologique sur chaque cohorte externe</span>
+          <span class="plot-sub">Régression logistique entraînée sur la cohorte vessie, jamais réentraînée.</span>
+        </figcaption>
+        <div>
+          <div class="rows">
+            <div class="row" title="Kim, cancer gastrique, 45 patients : AUC 0,831">
+              <span class="cohort">Kim<small>gastrique · n&nbsp;=&nbsp;45</small></span>
+              <span class="track"><span class="stem" style="left:33.33%;width:55.17%"></span><span class="dot" style="left:88.5%"></span></span>
+              <span class="val">0,831</span>
+            </div>
+            <div class="row" title="Gide, mélanome, 41 patients : AUC 0,801">
+              <span class="cohort">Gide<small>mélanome · n&nbsp;=&nbsp;41</small></span>
+              <span class="track"><span class="stem" style="left:33.33%;width:50.17%"></span><span class="dot" style="left:83.5%"></span></span>
+              <span class="val">0,801</span>
+            </div>
+            <div class="row" title="Rose, cancer de la vessie, 89 patients : AUC 0,656">
+              <span class="cohort">Rose<small>vessie · n&nbsp;=&nbsp;89</small></span>
+              <span class="track"><span class="stem" style="left:33.33%;width:26%"></span><span class="dot" style="left:59.33%"></span></span>
+              <span class="val">0,656</span>
+            </div>
+            <div class="row" title="IMmotion150, cancer du rein, 165 patients : AUC 0,656">
+              <span class="cohort">IMmotion150<small>rein · n&nbsp;=&nbsp;165</small></span>
+              <span class="track"><span class="stem" style="left:33.33%;width:26%"></span><span class="dot" style="left:59.33%"></span></span>
+              <span class="val">0,656</span>
+            </div>
+            <div class="row" title="Liu, mélanome, 119 patients : AUC 0,486">
+              <span class="cohort">Liu<small>mélanome · n&nbsp;=&nbsp;119</small></span>
+              <span class="track"><span class="stem" style="left:31%;width:2.33%"></span><span class="dot below" style="left:31%"></span></span>
+              <span class="val">0,486</span>
+            </div>
+            <div class="row" title="Riaz, mélanome, 49 patients : AUC 0,431">
+              <span class="cohort">Riaz<small>mélanome · n&nbsp;=&nbsp;49</small></span>
+              <span class="track"><span class="stem" style="left:21.83%;width:11.5%"></span><span class="dot below" style="left:21.83%"></span></span>
+              <span class="val">0,431</span>
+            </div>
+          </div>
+          <div class="axis" aria-hidden="true">
+            <span></span>
+            <span class="ticks">
+              <span style="left:0%">0,3</span>
+              <span style="left:33.33%">0,5</span>
+              <span style="left:66.67%">0,7</span>
+              <span style="left:100%">0,9</span>
+            </span>
+            <span></span>
+          </div>
+        </div>
+        <div class="legend">
+          <span><i></i>au-dessus du hasard</span>
+          <span><i class="below"></i>en dessous</span>
+          <span><i class="dash"></i>hasard (0,5)</span>
+        </div>
+        <p class="plot-note">Le modèle tient sur quatre cohortes et échoue sur deux des trois cohortes de mélanome. Le mémoire rapporte ces deux échecs et les analyse.</p>
+      </figure>
+    </article>
+
+    <div class="index">
+
+      <article class="entry">
+        <div class="meta">
+          <span>Projet de groupe · 5&nbsp;personnes</span>
+          <span>2026</span>
+          <span class="badge">Poster WiML @ NeurIPS 2026</span>
+        </div>
+        <div class="prose">
+          <h3>OncoTwin, jumeau numérique d'un patient atteint d'un cancer du poumon</h3>
+          <p class="lead">Prévision probabiliste de l'évolution tumorale · filtre particulaire · API FastAPI et interface 3D</p>
+          <p>Un modèle de croissance tumorale (Gompertz) dont les paramètres sont estimés par machine learning, puis recalés à chaque nouvelle mesure par un filtre particulaire. Le jumeau donne une prévision avec son incertitude, servie par une API et une interface 3D.</p>
+          <p><strong>Résultat.</strong> La couverture des intervalles à 90&nbsp;% passe de 31–37&nbsp;% à 95&nbsp;% sur une cohorte synthétique. Sur la survie réelle (399&nbsp;patients), le C-index reste à 0,505, soit le niveau du hasard. Le rapport le dit tel quel.</p>
+          <p class="tools">Python · FastAPI · Three.js · Docker · données NSCLC-Radiomics</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="meta">
+          <span>Projet de groupe · 4&nbsp;personnes</span>
+          <span>2026</span>
+          <span class="badge">Pressenti pour ICCFI 2026</span>
+        </div>
+        <div class="prose">
+          <h3>Une prédiction bien calibrée est-elle digne de confiance&nbsp;?</h3>
+          <p class="lead">Prédiction de dégradations vidéo en 5G · calibration et dérive hors domaine · AUC 0,66 à 0,85 selon la cible</p>
+          <p>Un jumeau numérique rejoue des traces publiques de streaming vidéo en 5G (57&nbsp;sessions) pour prédire les dégradations de qualité, puis teste si le modèle tient quand le réseau change&nbsp;: mode SA ou NSA, opérateur, mobilité.</p>
+          <p><strong>Résultat.</strong> La cible que le modèle n'arrive pas à apprendre (les coupures, AUC&nbsp;0,66) est la mieux calibrée. La cible qu'il apprend (les baisses de résolution, AUC&nbsp;0,85) voit son erreur de calibration tripler hors domaine. Une bonne calibration ne suffit donc pas à faire confiance à une prédiction. Trois défauts non documentés du jeu de données ont été corrigés au passage.</p>
+          <p class="tools">Python · scikit-learn · calibration · détection de dérive · LLM avec contrôle des chiffres cités</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="meta">
+          <span>Projet de groupe · 5&nbsp;personnes</span>
+          <span>2026</span>
+        </div>
+        <div class="prose">
+          <h3>Coordination fédérée dans un système multi-agents</h3>
+          <p class="lead">Simulation multi-agents · apprentissage fédéré · article, simulateur et démo en ligne</p>
+          <p>Dans SkyData, des données autonomes migrent entre serveurs et se répliquent en familles. Comment les réplicas d'une même famille se répartissent-ils sans autorité centrale&nbsp;? Nous proposons une coordination par réservation, portée par un agent temporaire, et une couche d'apprentissage fédéré qui estime la qualité des serveurs sans partager les observations brutes.</p>
+          <p><strong>Livrables.</strong> Un article, un état de l'art, un simulateur Python et une démo interactive. En soutenance, j'ai présenté les compromis et les limites de l'approche.</p>
+          <p class="tools">Python · simulation multi-agents · FedAvg</p>
+          <p class="links">
+            <a href="https://skydata-family-coordination.netlify.app/" target="_blank" rel="noopener">Démo en ligne</a>
+            <a href="https://github.com/Shafiya0101/skydata-family-coordination" target="_blank" rel="noopener">Code</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="meta">
+          <span>Trois co-autrices</span>
+          <span>2026</span>
+          <span class="badge">Preprint, Cambridge Open Engage</span>
+        </div>
+        <div class="prose">
+          <h3>Prédire le succès de fondateurs de startups sans LLM</h3>
+          <p class="lead">Modèle tabulaire interprétable sur 4 500 fondateurs · SHAP · preprint publié</p>
+          <p>Sur le benchmark VCBench (environ 4&nbsp;500&nbsp;fondateurs, 9&nbsp;% de succès), nous opposons aux LLM du classement un modèle tabulaire interprétable&nbsp;: 42&nbsp;variables construites à partir des profils, validation croisée, explication par SHAP.</p>
+          <p><strong>Résultat.</strong> Une forêt aléatoire atteint F0,5&nbsp;=&nbsp;24,6&nbsp;%. C'est en dessous du meilleur score du classement, pour un modèle explicable et peu coûteux. Les variables qui pèsent le plus&nbsp;: le rang de l'université, l'expérience dans le secteur, la durée moyenne des postes.</p>
+          <p class="tools">Python · scikit-learn · XGBoost · LightGBM · SHAP</p>
+          <p class="links">
+            <a href="https://doi.org/10.33774/coe-2026-36z59" target="_blank" rel="noopener">Lire le preprint</a>
+            <a href="https://github.com/habibadjigo/vcbench-interpretable-ml" target="_blank" rel="noopener">Code</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="meta">
+          <span>Projet de groupe</span>
+          <span>2025–2026</span>
+          <span class="badge">Chapitre, IGI Global</span>
+        </div>
+        <div class="prose">
+          <h3>Assistant juridique RAG, avec réponses sourcées</h3>
+          <p class="lead">Chatbot RAG local de bout en bout · réponses citant leurs sources · chapitre publié</p>
+          <p>Un chatbot de question-réponse sur des documents juridiques, construit dans le cadre de la Clinique de l'IA d'Aivancity&nbsp;: ingestion de fichiers PDF et DOCX, découpage et indexation dans une base vectorielle ChromaDB, LLM exécuté en local via Ollama, pipeline LangChain, interface Gradio. Chaque réponse cite les passages dont elle provient.</p>
+          <p><strong>Publication.</strong> Le projet, y compris son analyse éthique et de gouvernance au regard de l'AI&nbsp;Act, a donné lieu à un chapitre d'ouvrage publié chez IGI&nbsp;Global.</p>
+          <p class="tools">Python · LangChain · ChromaDB · Ollama · Gradio · AI Act</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===================== CANAL+ ===================== -->
+  <section class="section" id="canal">
+    <div class="section-head">
+      <h2>Études de cas, CANAL+ International</h2>
+      <p>Un an d'alternance dans l'équipe Data Afrique francophone, qui couvre 22&nbsp;pays. Les données sont confidentielles&nbsp;: je décris le problème, la méthode et le résultat, sans chiffres d'activité.</p>
+    </div>
+
+    <article class="feature solo">
+      <div class="prose">
+        <div class="feature-head">
+          <p class="kicker">Pipeline en production · 2026</p>
+          <h3>Automatiser les rapports mensuels de commissions du service après-vente</h3>
+          <p class="lead">Pipeline Dataiku sur Snowflake en production sur 20 pays · recette à l'acte près · écart final &lt; 0,01 %</p>
+        </div>
+        <p>Chaque mois, les actes de service après-vente entrent dans le calcul des commissions des distributeurs partenaires. Il fallait un rapport fiable et automatique, par pays et par grossiste.</p>
+        <ul class="points">
+          <li><strong>Ce que j'ai construit.</strong> Un pipeline Dataiku sur Snowflake qui consolide les actes (matériel et prestations), les classe et produit un fichier par pays et par grossiste, déposé sur SharePoint par un scénario mensuel. Il alimente aussi un rapport Power BI et l'outil de commissionnement.</li>
+          <li><strong>La recette.</strong> Mes chiffres et le rapport de référence divergeaient de près de 20&nbsp;%. J'ai isolé les causes une par une, des deux côtés&nbsp;: une jointure qui excluait les abonnés récents, un filtre sur le nom des distributeurs remplacé par le référentiel des canaux, un champ non renseigné. L'écart final est inférieur à 0,01&nbsp;%, avec 19&nbsp;pays sur 20 alignés à l'unité.</li>
+          <li><strong>Ce que l'écart a révélé.</strong> Des points de vente au profil d'actes atypique, remontés aux équipes métier.</li>
+          <li><strong>La mise en production.</strong> Déploiement sur le nœud d'automatisation, gestion des droits et des environnements avec l'équipe plateforme, puis suivi des exécutions mensuelles.</li>
+        </ul>
+        <p class="tools">SQL · Snowflake · Dataiku · Python · Power BI · SharePoint</p>
+      </div>
+    </article>
+
+    <div class="index">
+
+      <article class="entry">
+        <div class="meta">
+          <span>Analyse</span>
+          <span>2026</span>
+        </div>
+        <div class="prose">
+          <h3>Pourquoi des abonnés n'activent pas Netflix</h3>
+          <p class="lead">Analyse d'abonnés · segments prioritaires livrés au métier · suivi automatisé des inactifs</p>
+          <p>Analyse des abonnés qui ont Netflix inclus dans leur offre sans l'avoir activé&nbsp;: statut, contactabilité, historique de contact, pays. Livrée en présentation avec les segments à contacter en priorité, puis prolongée par un projet Dataiku de suivi des inactifs.</p>
+          <p class="tools">SQL · Snowflake · Python · Dataiku</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="meta">
+          <span>Analyse de cohorte</span>
+          <span>2026</span>
+        </div>
+        <div class="prose">
+          <h3>Suivre la migration d'une cohorte d'abonnés</h3>
+          <p class="lead">Analyse de cohorte sur quatre périodes promotionnelles · parcours des abonnés entrée de gamme</p>
+          <p>Vers quelles offres passent ensuite les abonnés recrutés sur l'offre d'entrée de gamme&nbsp;? Analyse de migration sur quatre périodes promotionnelles, livrée aux équipes métier.</p>
+          <p class="tools">SQL · Snowflake · Dataiku</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="meta">
+          <span>CRM</span>
+          <span>2025–2026</span>
+        </div>
+        <div class="prose">
+          <h3>Segments marketing pour les campagnes CRM</h3>
+          <p class="lead">Segmentation SQL dans Dataiku · alimentation de l'outil de campagnes Braze · validation avec le métier</p>
+          <p>Segments d'abonnés construits en SQL dans Dataiku pour alimenter l'outil de campagnes, par exemple les nouveaux utilisateurs de l'application sur les 30&nbsp;derniers jours. Chaque segment est validé avec le métier avant sa mise en service.</p>
+          <p class="tools">SQL · Dataiku · Braze</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <footer class="contact" id="contact">
+    <div class="prose">
+      <h2>Contact</h2>
+      <p>Disponible pour un poste de data scientist ou de data analyst, à Paris.</p>
+    </div>
+    <ul class="contact-list">
+      <li><span class="k">E-mail</span><span class="mail" id="mail">habibahdjigo@gmail.com</span><button class="copy" id="copy-mail" type="button">Copier</button></li>
+      <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/habiba-djigo-272427229" target="_blank" rel="noopener">linkedin.com/in/habiba-djigo-272427229</a></li>
+      <li><span class="k">GitHub</span><a href="https://github.com/habibadjigo" target="_blank" rel="noopener">github.com/habibadjigo</a></li>
+    </ul>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var btn = document.getElementById('copy-mail');
+  var mail = document.getElementById('mail');
+  if(!btn || !mail) return;
+  function selectMail(){
+    var r = document.createRange(); r.selectNodeContents(mail);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  btn.addEventListener('click', function(){
+    var done = function(){ btn.textContent = 'Copié'; setTimeout(function(){ btn.textContent = 'Copier'; }, 1800); };
+    try{
+      navigator.clipboard.writeText(mail.textContent).then(done, selectMail);
+    }catch(e){ selectMail(); }
+  });
+})();
+</script>
+
+</body>
+</html>
